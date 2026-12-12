@@ -1,6 +1,6 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement, ReactNode } from "react";
 
-import { Row } from './Row';
+import { Row } from "./Row";
 
 interface SectionProps {
   children: ReactNode;

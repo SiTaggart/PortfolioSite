@@ -1,4 +1,4 @@
-type CaseStudyPath = '/work/paste';
+type CaseStudyPath = "/work/paste";
 
 export interface EvidenceLink {
   href: string;

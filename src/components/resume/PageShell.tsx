@@ -1,6 +1,6 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement, ReactNode } from "react";
 
-import { SkipLink } from './SkipLink';
+import { SkipLink } from "./SkipLink";
 
 export function PageShell({ children }: { children: ReactNode }): ReactElement {
   return (

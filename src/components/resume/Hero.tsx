@@ -1,7 +1,7 @@
-import type { ReactElement } from 'react';
+import type { ReactElement } from "react";
 
-import { resume } from '../../content/resume';
-import { Row } from './Row';
+import { resume } from "../../content/resume";
+import { Row } from "./Row";
 
 export function Hero(): ReactElement {
   const [lead, ...support] = resume.intro;

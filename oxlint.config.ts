@@ -1,23 +1,3 @@
-import nkzw from '@nkzw/oxlint-config';
-import { defineConfig } from 'oxlint';
+import { defineConfig } from "@sitaggart/lint-config/oxlint";
 
-export default defineConfig({
-  extends: [nkzw],
-  ignorePatterns: [
-    '.ai/',
-    '.tanstack/',
-    '.wrangler/',
-    'dist/',
-    'node_modules/',
-    'src/routeTree.gen.ts',
-  ],
-  options: {
-    typeAware: true,
-  },
-  rules: {
-    'typescript/await-thenable': 'error',
-    'typescript/no-floating-promises': 'error',
-    'typescript/no-misused-promises': 'error',
-    'typescript/no-unnecessary-condition': 'error',
-  },
-});
+export default defineConfig();

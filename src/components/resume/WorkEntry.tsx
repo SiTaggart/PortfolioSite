@@ -1,10 +1,10 @@
-import { Link } from '@tanstack/react-router';
-import type { ReactElement } from 'react';
+import { Link } from "@tanstack/react-router";
+import type { ReactElement } from "react";
 
-import type { CaseStudy } from '../../content/work';
-import { Arrow } from './Arrow';
-import { EvidenceLinks } from './EvidenceLinks';
-import { MetaLabel } from './MetaLabel';
+import type { CaseStudy } from "../../content/work";
+import { Arrow } from "./Arrow";
+import { EvidenceLinks } from "./EvidenceLinks";
+import { MetaLabel } from "./MetaLabel";
 
 export function WorkEntry({ study }: { study: CaseStudy }): ReactElement {
   return (
