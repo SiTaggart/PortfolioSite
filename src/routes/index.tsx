@@ -26,9 +26,9 @@ export const Route = createFileRoute('/')({
 function Index(): ReactElement {
   return (
     <>
-      <PageShell>
+      <PageShell home>
         <Hero />
-        <div className="mt-16 flex flex-col gap-18 lg:mt-24">
+        <div className="flex flex-col gap-18">
           <Section id="work" label="Selected work">
             <div className="flex flex-col gap-12">
               {caseStudies.map((study) => (
@@ -37,6 +37,7 @@ function Index(): ReactElement {
             </div>
           </Section>
           <Section id="experience" label="Experience">
+            <p className="mb-10 text-lead">{resume.intro[1]}</p>
             <div className="flex flex-col gap-12">
               {resume.experience.map((role) => (
                 <RoleEntry key={role.company} role={role} />

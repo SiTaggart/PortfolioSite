@@ -17,7 +17,7 @@ export const paste: CaseStudy = {
       label: 'Paste 2023 – A year in review, source on GitHub',
     },
   ],
-  name: 'Paste and Twilio product unification',
+  name: 'Paste at Twilio',
   organisation: 'Twilio',
   outcomes: [
     'By the time I left, every Twilio team was on Paste or adopting it, including Console and Flex.',

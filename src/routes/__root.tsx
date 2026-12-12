@@ -11,7 +11,6 @@ import {
 } from '@tanstack/react-router';
 import { type ReactElement, type ReactNode, useEffect } from 'react';
 
-import { Atmosphere } from '../components/resume/Atmosphere';
 import { PageShell } from '../components/resume/PageShell';
 import { Row } from '../components/resume/Row';
 import { pageTitle } from '../seo';
@@ -57,7 +56,7 @@ export const Route = createRootRoute({
         name: 'viewport',
       },
       {
-        content: 'light dark',
+        content: 'light',
         name: 'color-scheme',
       },
       { title: pageTitle() },
@@ -146,7 +145,7 @@ function RootDocument({ children }: { children: ReactNode }): ReactElement {
   return (
     <html lang="en">
       <head>
-        <meta content="#040614" name="theme-color" />
+        <meta content="#fbf7ef" name="theme-color" />
         <link
           as="font"
           crossOrigin="anonymous"
@@ -171,7 +170,6 @@ function RootDocument({ children }: { children: ReactNode }): ReactElement {
         <HeadContent />
       </head>
       <body>
-        <Atmosphere />
         {children}
         <Scripts />
       </body>
