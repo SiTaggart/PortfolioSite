@@ -1,9 +1,9 @@
-import type { ReactElement } from 'react';
+import type { ReactElement } from "react";
 
-import type { Role } from '../../content/resume';
+import type { Role } from "../../content/resume";
 
 export function RoleEntry({ role }: { role: Role }): ReactElement {
-  const meta = [role.title, role.location].filter((part) => part !== undefined).join(' · ');
+  const meta = [role.title, role.location].filter((part) => part !== undefined).join(" · ");
 
   return (
     <article>

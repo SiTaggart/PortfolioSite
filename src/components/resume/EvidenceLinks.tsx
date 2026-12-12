@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react';
+import type { ReactElement } from "react";
 
-import type { EvidenceLink } from '../../content/work';
+import type { EvidenceLink } from "../../content/work";
 
 export function EvidenceLinks({ links }: { links: ReadonlyArray<EvidenceLink> }): ReactElement {
   return (

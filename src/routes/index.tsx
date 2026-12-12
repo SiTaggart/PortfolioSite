@@ -1,25 +1,25 @@
-import { createFileRoute } from '@tanstack/react-router';
-import type { ReactElement } from 'react';
+import { createFileRoute } from "@tanstack/react-router";
+import type { ReactElement } from "react";
 
-import { Hero } from '../components/resume/Hero';
-import { LinkList } from '../components/resume/LinkList';
-import { PageShell } from '../components/resume/PageShell';
-import { RoleEntry } from '../components/resume/RoleEntry';
-import { Section } from '../components/resume/Section';
-import { WorkEntry } from '../components/resume/WorkEntry';
-import { resume } from '../content/resume';
-import { caseStudies } from '../content/work';
-import { buildHead, personJsonLd } from '../seo';
-import { currentSite } from '../site';
+import { Hero } from "../components/resume/Hero";
+import { LinkList } from "../components/resume/LinkList";
+import { PageShell } from "../components/resume/PageShell";
+import { RoleEntry } from "../components/resume/RoleEntry";
+import { Section } from "../components/resume/Section";
+import { WorkEntry } from "../components/resume/WorkEntry";
+import { resume } from "../content/resume";
+import { caseStudies } from "../content/work";
+import { buildHead, personJsonLd } from "../seo";
+import { currentSite } from "../site";
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute("/")({
   component: Index,
   head: () =>
     buildHead({
       description: resume.description,
-      path: '/',
+      path: "/",
       site: currentSite(),
-      title: 'Product Engineer',
+      title: "Product Engineer",
     }),
 });
 
@@ -58,7 +58,7 @@ function Index(): ReactElement {
       </PageShell>
       <script
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personJsonLd(currentSite())).replaceAll('<', String.raw`\u003c`),
+          __html: JSON.stringify(personJsonLd(currentSite())).replaceAll("<", String.raw`\u003c`),
         }}
         type="application/ld+json"
       />

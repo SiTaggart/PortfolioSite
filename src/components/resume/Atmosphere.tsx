@@ -1,13 +1,14 @@
-import { clampGamut, converter, formatHex, parse } from 'culori';
-import { type ReactElement, useEffect, useRef } from 'react';
+import { clampGamut, converter, formatHex, parse } from "culori";
+import type { ReactElement } from "react";
 
-const toRgb = converter('rgb');
-const clampSrgb = clampGamut('rgb');
+const toRgb = converter("rgb");
+
+const clampSrgb = clampGamut("rgb");
 
 function readThemeRgb(
-  token: '--background' | '--primary' | '--wash',
+  token: "--background" | "--primary" | "--wash",
 ): readonly [number, number, number] | undefined {
-  const probe = document.createElement('span');
+  const probe = document.createElement("span");
 
   probe.style.color = `var(${token})`;
   document.body.append(probe);
@@ -126,160 +127,156 @@ function createProgram(gl: WebGLRenderingContext): WebGLProgram | undefined {
 }
 
 function prefersReducedMotion(): boolean {
-  return globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function bindAtmosphere(canvas: HTMLCanvasElement | null): (() => void) | undefined {
+  if (canvas === null) {
+    return;
+  }
+
+  const gl = canvas.getContext("webgl", { antialias: false, depth: false, stencil: false });
+
+  if (gl === null) {
+    return;
+  }
+
+  const program = createProgram(gl);
+
+  if (program === undefined) {
+    return;
+  }
+
+  const position = gl.getAttribLocation(program, "a_pos");
+
+  if (position < 0) {
+    gl.deleteProgram(program);
+
+    return;
+  }
+
+  const resolution = gl.getUniformLocation(program, "u_res");
+  const time = gl.getUniformLocation(program, "u_time");
+  const paper = gl.getUniformLocation(program, "u_paper");
+  const ink = gl.getUniformLocation(program, "u_ink");
+  const wash = gl.getUniformLocation(program, "u_wash");
+  const buffer = gl.createBuffer();
+
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+  const applyPalette = (): void => {
+    const paperRgb = readThemeRgb("--background");
+    const inkRgb = readThemeRgb("--primary");
+    const washRgb = readThemeRgb("--wash");
+
+    if (paperRgb !== undefined) {
+      gl.uniform3f(paper, paperRgb[0], paperRgb[1], paperRgb[2]);
+
+      const theme = document.querySelector('meta[name="theme-color"]');
+
+      if (theme !== null) {
+        theme.setAttribute(
+          "content",
+          formatHex({ b: paperRgb[2], g: paperRgb[1], mode: "rgb", r: paperRgb[0] }),
+        );
+      }
+    }
+
+    if (inkRgb !== undefined) {
+      gl.uniform3f(ink, inkRgb[0], inkRgb[1], inkRgb[2]);
+    }
+
+    if (washRgb !== undefined) {
+      gl.uniform3f(wash, washRgb[0], washRgb[1], washRgb[2]);
+    }
+  };
+
+  const draw = (elapsed: number): void => {
+    gl.uniform1f(time, elapsed);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  const started = performance.now();
+
+  // Resizing the canvas clears its drawing buffer, so anything that changes
+  // the size has to put a frame back. Reduced motion runs no animation loop,
+  // which would otherwise leave the canvas empty until the setting changed.
+  const drawCurrentFrame = (): void => {
+    draw(prefersReducedMotion() ? 0 : (performance.now() - started) / 1000);
+  };
+
+  const resize = (): void => {
+    const ratio = Math.min(globalThis.devicePixelRatio, 1.75);
+    const width = Math.max(1, Math.floor(canvas.clientWidth * ratio));
+    const height = Math.max(1, Math.floor(canvas.clientHeight * ratio));
+
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+
+    gl.viewport(0, 0, width, height);
+    gl.uniform2f(resolution, width, height);
+    drawCurrentFrame();
+  };
+
+  applyPalette();
+  resize();
+
+  const motion = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = 0;
+
+  const tick = (now: number): void => {
+    if (document.hidden || prefersReducedMotion()) {
+      return;
+    }
+
+    draw((now - started) / 1000);
+    frame = globalThis.requestAnimationFrame(tick);
+  };
+
+  const startLoop = (): void => {
+    if (prefersReducedMotion() || document.hidden) {
+      return;
+    }
+
+    frame = globalThis.requestAnimationFrame(tick);
+  };
+
+  const stopLoop = (): void => {
+    globalThis.cancelAnimationFrame(frame);
+  };
+
+  const onMotion = (): void => {
+    stopLoop();
+    drawCurrentFrame();
+    startLoop();
+  };
+
+  const onVisibility = (): void => {
+    stopLoop();
+    startLoop();
+  };
+
+  motion.addEventListener("change", onMotion);
+  globalThis.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", onVisibility);
+  startLoop();
+
+  return () => {
+    stopLoop();
+    motion.removeEventListener("change", onMotion);
+    globalThis.removeEventListener("resize", resize);
+    document.removeEventListener("visibilitychange", onVisibility);
+    gl.deleteBuffer(buffer);
+    gl.deleteProgram(program);
+  };
 }
 
 export function Atmosphere(): ReactElement {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-
-    if (canvas === null) {
-      return;
-    }
-
-    const gl = canvas.getContext('webgl', { antialias: false, depth: false, stencil: false });
-
-    if (gl === null) {
-      return;
-    }
-
-    const program = createProgram(gl);
-
-    if (program === undefined) {
-      return;
-    }
-
-    const position = gl.getAttribLocation(program, 'a_pos');
-
-    if (position < 0) {
-      gl.deleteProgram(program);
-
-      return;
-    }
-
-    const resolution = gl.getUniformLocation(program, 'u_res');
-    const time = gl.getUniformLocation(program, 'u_time');
-    const paper = gl.getUniformLocation(program, 'u_paper');
-    const ink = gl.getUniformLocation(program, 'u_ink');
-    const wash = gl.getUniformLocation(program, 'u_wash');
-    const buffer = gl.createBuffer();
-
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-
-    const applyPalette = (): void => {
-      const paperRgb = readThemeRgb('--background');
-      const inkRgb = readThemeRgb('--primary');
-      const washRgb = readThemeRgb('--wash');
-
-      if (paperRgb !== undefined) {
-        gl.uniform3f(paper, paperRgb[0], paperRgb[1], paperRgb[2]);
-
-        const theme = document.querySelector('meta[name="theme-color"]');
-
-        if (theme !== null) {
-          theme.setAttribute(
-            'content',
-            formatHex({ b: paperRgb[2], g: paperRgb[1], mode: 'rgb', r: paperRgb[0] }),
-          );
-        }
-      }
-
-      if (inkRgb !== undefined) {
-        gl.uniform3f(ink, inkRgb[0], inkRgb[1], inkRgb[2]);
-      }
-
-      if (washRgb !== undefined) {
-        gl.uniform3f(wash, washRgb[0], washRgb[1], washRgb[2]);
-      }
-    };
-
-    const draw = (elapsed: number): void => {
-      gl.uniform1f(time, elapsed);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-
-    const started = performance.now();
-
-    // Resizing the canvas clears its drawing buffer, so anything that changes
-    // the size has to put a frame back. Reduced motion runs no animation loop,
-    // which would otherwise leave the canvas empty until the setting changed.
-    const drawCurrentFrame = (): void => {
-      draw(prefersReducedMotion() ? 0 : (performance.now() - started) / 1000);
-    };
-
-    const resize = (): void => {
-      const ratio = Math.min(globalThis.devicePixelRatio, 1.75);
-      const width = Math.max(1, Math.floor(canvas.clientWidth * ratio));
-      const height = Math.max(1, Math.floor(canvas.clientHeight * ratio));
-
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-      }
-
-      gl.viewport(0, 0, width, height);
-      gl.uniform2f(resolution, width, height);
-      drawCurrentFrame();
-    };
-
-    applyPalette();
-    resize();
-
-    const motion = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-
-    const tick = (now: number): void => {
-      if (document.hidden || prefersReducedMotion()) {
-        return;
-      }
-
-      draw((now - started) / 1000);
-      frame = globalThis.requestAnimationFrame(tick);
-    };
-
-    const startLoop = (): void => {
-      if (prefersReducedMotion() || document.hidden) {
-        return;
-      }
-
-      frame = globalThis.requestAnimationFrame(tick);
-    };
-
-    const stopLoop = (): void => {
-      globalThis.cancelAnimationFrame(frame);
-    };
-
-    const onMotion = (): void => {
-      stopLoop();
-      drawCurrentFrame();
-      startLoop();
-    };
-
-    const onVisibility = (): void => {
-      stopLoop();
-      startLoop();
-    };
-
-    motion.addEventListener('change', onMotion);
-    globalThis.addEventListener('resize', resize);
-    document.addEventListener('visibilitychange', onVisibility);
-    startLoop();
-
-    return () => {
-      stopLoop();
-      motion.removeEventListener('change', onMotion);
-      globalThis.removeEventListener('resize', resize);
-      document.removeEventListener('visibilitychange', onVisibility);
-      gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
-    };
-  }, []);
-
-  return <canvas aria-hidden="true" className="atmosphere" ref={canvasRef} />;
+  return <canvas aria-hidden="true" className="atmosphere" ref={bindAtmosphere} />;
 }

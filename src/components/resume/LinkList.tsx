@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react';
+import type { ReactElement } from "react";
 
-import type { ContactLink } from '../../content/resume';
+import type { ContactLink } from "../../content/resume";
 
 export function LinkList({ links }: { links: ReadonlyArray<ContactLink> }): ReactElement {
   return (
