@@ -224,7 +224,8 @@
 }
 .diagram {
   position: relative;
-  height: 95cqw;
+  --diagram-height: 95cqw;
+  height: var(--diagram-height);
 }
 .axis {
   position: absolute;
@@ -237,21 +238,33 @@
   position: absolute;
   left: 3%;
   width: 82%;
-  background: url(/watch.webp) no-repeat;
-  background-size: 100% auto;
-  transition: top 160ms ease-out;
+  will-change: transform;
+}
+/* Keep the sprite above the shadow inside each transformed layer. */
+.part::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/watch.webp) no-repeat center var(--sprite-y) / 100% auto;
+}
+.diagram[data-animate='true'] .part {
+  transition: transform 240ms ease-out;
 }
 .glass {
+  top: 25%;
   height: 33cqw;
-  background-position: center -4cqw;
+  --sprite-y: -4cqw;
 }
 .dial {
+  top: 29%;
   height: 33cqw;
-  background-position: center -43cqw;
+  --sprite-y: -43cqw;
 }
 .bridge {
+  top: 32%;
   height: 44cqw;
-  background-position: center -79cqw;
+  --sprite-y: -79cqw;
 }
 .bridge:before {
   content: '';
@@ -317,6 +330,7 @@
   background-repeat: no-repeat;
   background-position: left center;
   cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
 }
 .controls input::-webkit-slider-thumb {
   appearance: none;
