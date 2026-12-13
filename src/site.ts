@@ -1,7 +1,7 @@
-import { createIsomorphicFn } from '@tanstack/react-start';
-import { getRequestHost, getRequestProtocol } from '@tanstack/react-start/server';
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestHost, getRequestProtocol } from "@tanstack/react-start/server";
 
-import { type Site, resolveSite } from './seo';
+import { type Site, resolveSite } from "./seo";
 
 export const currentSite = createIsomorphicFn()
   .client((): Site =>

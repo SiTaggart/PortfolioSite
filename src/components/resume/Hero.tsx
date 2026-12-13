@@ -1,7 +1,7 @@
-import { type ReactElement, useState } from 'react';
+import { type ReactElement, useState } from "react";
 
-import { resume } from '../../content/resume';
-import { DiagonalArrow } from './Arrow';
+import { resume } from "../../content/resume";
+import { DiagonalArrow } from "./Arrow";
 
 function Watch(): ReactElement {
   const [position, setPosition] = useState(72);

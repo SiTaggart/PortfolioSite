@@ -1,7 +1,7 @@
-@import 'tailwindcss';
-@import '@fontsource-variable/dm-sans';
-@import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource/instrument-serif/400.css';
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/instrument-serif/400.css";
 
 :root {
   --background: #fbf7ef;
@@ -15,9 +15,9 @@
   --color-background: var(--background);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
   --text-display: clamp(2.75rem, 7vw, 4.5rem);
   --text-display--line-height: 0.95;
   --text-display--letter-spacing: -0.015em;
@@ -109,7 +109,7 @@
 
   .bullet-list > li::before {
     color: var(--primary);
-    content: '–';
+    content: "–";
     left: 0;
     position: absolute;
   }
@@ -146,13 +146,13 @@
     text-decoration-line: none;
   }
 
-  main a[href^='http']::after {
-    content: ' (' attr(href) ')';
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
     font-size: 0.85em;
     word-break: break-all;
   }
 
-  main a[href^='mailto']::after {
+  main a[href^="mailto"]::after {
     content: none;
   }
 }
@@ -242,13 +242,13 @@
 }
 /* Keep the sprite above the shadow inside each transformed layer. */
 .part::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: url(/watch.webp) no-repeat center var(--sprite-y) / 100% auto;
 }
-.diagram[data-animate='true'] .part {
+.diagram[data-animate="true"] .part {
   transition: transform 240ms ease-out;
 }
 .glass {
@@ -267,7 +267,7 @@
   --sprite-y: -79cqw;
 }
 .bridge:before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 66% 10% 1% 16%;
   background: #46271475;
@@ -287,13 +287,13 @@
   letter-spacing: 0;
 }
 .part span:before {
-  content: '';
+  content: "";
   width: 5cqw;
   height: 1px;
   background: currentColor;
 }
 .part span:after {
-  content: '';
+  content: "";
   position: absolute;
   width: 1cqw;
   height: 1cqw;

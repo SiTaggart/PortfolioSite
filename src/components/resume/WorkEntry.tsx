@@ -1,9 +1,9 @@
-import { Link } from '@tanstack/react-router';
-import type { ReactElement } from 'react';
+import { Link } from "@tanstack/react-router";
+import type { ReactElement } from "react";
 
-import type { CaseStudy } from '../../content/work';
-import { DiagonalArrow } from './Arrow';
-import { EvidenceLinks } from './EvidenceLinks';
+import type { CaseStudy } from "../../content/work";
+import { DiagonalArrow } from "./Arrow";
+import { EvidenceLinks } from "./EvidenceLinks";
 
 export function WorkEntry({ study }: { study: CaseStudy }): ReactElement {
   return (

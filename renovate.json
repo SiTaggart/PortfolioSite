@@ -9,7 +9,14 @@
   "packageRules": [
     {
       "groupName": "oxlint",
-      "matchPackageNames": ["@nkzw/oxlint-config", "oxlint"],
+      "matchPackageNames": [
+        "@nkzw/oxlint-config",
+        "@oxlint/plugins",
+        "@sitaggart/lint-config",
+        "oxfmt",
+        "oxlint",
+        "oxlint-tsgolint"
+      ],
       "separateMajorMinor": false
     }
   ]
