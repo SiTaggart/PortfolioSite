@@ -13,7 +13,7 @@
     "build": "vite build && bun run typecheck",
     "check": "bun run --parallel typecheck lint format:check",
     "cf-typegen": "cf workers types",
-    "deploy": "bun run build && cf deploy --prebuilt",
+    "deploy": "bun run build && if [ \"$CLOUDFLARE_PREVIEW_BUILD\" = true ]; then cf previews deploy --prebuilt --mode production; else cf deploy --prebuilt; fi",
     "dev": "vite dev",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
