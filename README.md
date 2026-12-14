@@ -60,9 +60,9 @@ curl -sH 'Host: www.simontaggart.com' http://localhost:4173/robots.txt
 
 ## Cloudflare Workers
 
-The Worker config lives in `wrangler.jsonc` and uses TanStack Start's Cloudflare
-entrypoint. Run `bun run cf-typegen` after bindings or environment variables
-change, then `bun run deploy`.
+The Worker config lives in `cloudflare.config.ts` and uses TanStack Start's Cloudflare
+entrypoint. `vite dev` and `vite build` write `.cloudflare/types`. Run `bun run
+cf-typegen` after bindings change, then `bun run deploy`.
 
 Response headers are set in two places, because `public/_headers` only applies
 to responses served from the assets directory. Asset caching belongs there;

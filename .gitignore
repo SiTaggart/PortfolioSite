@@ -18,6 +18,7 @@ bun-error.log*
 
 # cloudflare
 .wrangler/
+.cloudflare/
 worker-configuration.d.ts
 
 # agent artifacts
