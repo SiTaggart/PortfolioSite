@@ -33,7 +33,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.72.2",
+    "@cloudflare/vite-plugin": "2.0.3",
     "@nkzw/oxlint-config": "2.0.1",
     "@oxlint/plugins": "1.95.0",
     "@sitaggart/lint-config": "2.0.0",
