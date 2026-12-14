@@ -10,10 +10,10 @@
   },
   "type": "module",
   "scripts": {
-    "build": "vite build && bun run typecheck",
+    "build": "vite build && bun run typecheck && bun scripts/wrangler-output.mjs",
     "check": "bun run --parallel typecheck lint format:check",
     "cf-typegen": "cf workers types",
-    "deploy": "bun run build && if [ \"$CLOUDFLARE_PREVIEW_BUILD\" = true ]; then cf previews deploy --prebuilt --mode production; else cf deploy --prebuilt; fi",
+    "deploy": "bun run build && if [ \"$CI\" = true ]; then wrangler deploy; elif [ \"$CLOUDFLARE_PREVIEW_BUILD\" = true ]; then cf previews deploy --prebuilt --mode production; else cf deploy --prebuilt; fi",
     "dev": "vite dev",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
@@ -49,7 +49,8 @@
     "oxlint-tsgolint": "7.0.2009",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "vite": "8.4.2"
+    "vite": "8.4.2",
+    "wrangler": "4.173.1"
   },
   "packageManager": "bun@1.4.5"
 }
